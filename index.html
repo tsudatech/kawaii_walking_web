@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title data-i18n-key="page_title">散歩メモ - 歩いた道と、見つけたものを残す散歩の記録帳</title>
+    <meta
+      name="description"
+      content="散歩メモは、歩いた道と、途中で見つけたものを地図に残せる iPhone アプリです。行きたい場所を集めて道順で回り、帰ったら写真とひとことで日記に。ログインは不要で、記録は iPhone の中に保存されます。"
+    />
+    <meta name="theme-color" content="#FFFCF5" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="icon" type="image/png" href="images/app-icon.png" />
+    <link rel="apple-touch-icon" href="images/app-icon.png" />
+  </head>
+  <body>
+    <!-- 機能の絵。使うところから <use> で呼ぶ -->
+    <svg class="sprite" aria-hidden="true">
+      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" /><path d="m16 16 4.5 4.5" /></symbol>
+      <symbol id="i-route" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2.5" /><circle cx="18" cy="19" r="2.5" /><path d="M8.5 5H15a3.5 3.5 0 0 1 0 7H9a3.5 3.5 0 0 0 0 7h6.5" /></symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5a7 7 0 0 0-14 0C5 14.800 12 21 12 21Z" /><path d="M12 6.800v5.400M9.300 9.500h5.400" /></symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24"><rect x="6.500" y="2.500" width="11" height="19" rx="2.500" /><path d="M9.500 13.500h5M9.500 16.500h3M11 5.500h2" /></symbol>
+      <symbol id="i-book" viewBox="0 0 24 24"><path d="M6 3.500h12v17H6a2 2 0 0 1-2-2v-13a2 2 0 0 1 2-2ZM8 3.500v17M11.500 8.500h3.500M11.500 12h3.500" /></symbol>
+      <symbol id="i-list" viewBox="0 0 24 24"><path d="M5 20v-7h3.500v7ZM10.250 20V4h3.500v16ZM15.500 20V9.500H19V20Z" /></symbol>
+      <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18.500a4.500 4.500 0 0 1-.4-9 5.700 5.700 0 0 1 11-.4 4.700 4.700 0 0 1-.6 9.400Z" /></symbol>
+      <symbol id="i-person" viewBox="0 0 24 24"><rect x="5" y="10.500" width="14" height="10" rx="2.500" /><path d="M8 10.500V8a4 4 0 0 1 8 0v2.500M12 14.500v2" /></symbol>
+      <symbol id="i-flag" viewBox="0 0 24 24"><path d="M6 21V4c4-2 7 2 12 0v9.500c-5 2-8-2-12 0" /></symbol>
+    </svg>
+
+    <!-- Header -->
+    <header class="header">
+      <nav class="nav-container">
+        <a class="nav-logo" href="#">
+          <img src="images/app-icon.png" alt="" class="nav-logo-mark" width="32" height="32" />
+          <span data-i18n-key="app_name">散歩メモ</span>
+        </a>
+        <ul class="nav-menu">
+          <li><a href="#flow" data-i18n-key="nav_flow">使いかた</a></li>
+          <li><a href="#features" data-i18n-key="nav_features">機能</a></li>
+          <li><a href="#download" data-i18n-key="nav_download">ダウンロード</a></li>
+          <li><a href="#privacy" data-i18n-key="nav_privacy">プライバシー</a></li>
+          <li><a href="#contact" data-i18n-key="nav_contact">お問い合わせ</a></li>
+        </ul>
+        <div class="language-switcher">
+          <button class="lang-btn active" data-lang="ja" lang="ja">日本語</button>
+          <span class="lang-separator" aria-hidden="true">|</span>
+          <button class="lang-btn" data-lang="en" lang="en">English</button>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <!-- Hero Section -->
+      <section class="hero">
+        <div class="hero-container">
+          <div class="hero-content">
+            <p class="hero-mark" data-i18n-key="app_name">散歩メモ</p>
+            <h1 class="hero-title">
+              <span data-i18n-key="hero_title_line1">歩いた道と、</span>
+              <span class="hero-title-accent" data-i18n-key="hero_title_line2">見つけたものを残そう。</span>
+            </h1>
+            <p class="hero-description" data-i18n-key="hero_description">
+              日なたの猫、知らなかったパン屋、きれいな夕焼け。散歩で見つけたものを、歩いた道といっしょに地図へ残せるアプリです。行きたい場所を集めておけば、回る道順も出ます。
+            </p>
+            <div class="hero-buttons">
+              <a href="#download" class="btn btn-primary" data-i18n-key="hero_cta_download">ダウンロード</a>
+              <a href="#flow" class="btn btn-outline" data-i18n-key="hero_cta_flow">使いかたを見る</a>
+            </div>
+          </div>
+          <div class="hero-image" aria-hidden="true">
+            <div class="hero-map">
+              <svg viewBox="0 0 440 400" preserveAspectRatio="xMidYMid slice">
+                <rect width="440" height="400" fill="#EFE8DA" />
+                <path d="M-10 250c50-30 110-20 130 20s-10 90-50 150H-10Z" fill="#CFE3EA" />
+                <path d="M250-10h200v130c-60 30-150 25-185-20-25-35-30-70-15-110Z" fill="#DDEBD9" />
+                <g fill="none" stroke="#FFFCF5" stroke-linecap="round">
+                  <path stroke-width="15" d="M-10 120c90 10 140 40 230 40s150 0 240 50M170-10c-10 90 20 150 10 220s20 130 20 200" />
+                  <path stroke-width="8" d="M-10 40c60 0 110 0 180 25M60 130c0 40-10 70-20 100M185 260c90-10 170 10 260 0M330 170c-10 60 10 130 0 240M90 400c10-60 50-90 95-100" />
+                </g>
+                <path class="hero-route" d="M62 78c45 0 80 5 106 22 12 30 14 50 12 62 60 0 105 0 152 14 2 30-2 55-2 84" fill="none" stroke="#2F7A57" stroke-width="7" stroke-linecap="round" stroke-dasharray="0.100 14" />
+                <g stroke="#FFFFFF" stroke-width="4">
+                  <circle cx="62" cy="78" r="11" fill="#2F7BE0" />
+                  <circle cx="180" cy="162" r="21" fill="#8A6A4A" />
+                  <circle cx="330" cy="176" r="21" fill="#D45C8A" />
+                </g>
+                <!-- カフェ -->
+                <g fill="none" stroke="#FFF" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M171 157h15v6a6 6 0 0 1-6 6h-3a6 6 0 0 1-6-6ZM186 159h2a3 3 0 0 1 0 6h-2M172 173h13" />
+                </g>
+                <!-- 花 -->
+                <g fill="#FFF">
+                  <circle cx="330" cy="169" r="4.400" /><circle cx="336.700" cy="173.800" r="4.400" /><circle cx="334.100" cy="181.700" r="4.400" /><circle cx="325.900" cy="181.700" r="4.400" /><circle cx="323.300" cy="173.800" r="4.400" />
+                </g>
+                <circle cx="330" cy="176" r="2.800" fill="#D45C8A" />
+                <!-- 行きたい場所 -->
+                <circle cx="330" cy="268" r="22" fill="#FFFCF5" stroke="#2F7A57" stroke-width="3" stroke-dasharray="6 4" />
+                <path d="M324 279v-20c5-2.500 8 2.500 14 0v10c-6 2.500-9-2.500-14 0" fill="none" stroke="#2F7A57" stroke-width="2.800" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
+            <img src="images/chara_map.png" alt="" class="hero-chara" width="480" height="480" />
+          </div>
+        </div>
+      </section>
+
+      <!-- Flow Section -->
+      <section class="flow" id="flow">
+        <div class="container">
+          <h2 class="section-title" data-i18n-key="flow_title">散歩のながれ</h2>
+          <p class="section-lead" data-i18n-key="flow_lead">「開始」を押して歩くだけでも、道は残ります。ほかは、したいときにどうぞ。</p>
+          <ol class="flow-list">
+            <li class="flow-step">
+              <span class="flow-dot"><svg><use href="#i-flag" /></svg></span>
+              <h3 data-i18n-key="flow_plan_title">行きたい場所を決める</h3>
+              <p data-i18n-key="flow_plan_text">近くのカフェやパン屋を地図に出して、気になったところを「行きたい場所」に。</p>
+            </li>
+            <li class="flow-step">
+              <span class="flow-dot"><svg><use href="#i-route" /></svg></span>
+              <h3 data-i18n-key="flow_walk_title">「開始」を押して歩く</h3>
+              <p data-i18n-key="flow_walk_text">歩いた道が地図に線で残ります。iPhone をしまっていても記録は続きます。</p>
+            </li>
+            <li class="flow-step">
+              <span class="flow-dot"><svg><use href="#i-pin" /></svg></span>
+              <h3 data-i18n-key="flow_find_title">見つけたら「ここを記録」</h3>
+              <p data-i18n-key="flow_find_text">猫、花、景色、ベンチ。写真やひとことをつけて、その場所に残します。</p>
+            </li>
+            <li class="flow-step">
+              <span class="flow-dot"><svg><use href="#i-book" /></svg></span>
+              <h3 data-i18n-key="flow_diary_title">帰ったら日記に</h3>
+              <p data-i18n-key="flow_diary_text">今日の気分とひとこと、写真をまとめます。あとから書いてもだいじょうぶ。</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- Features Section -->
+      <section class="features" id="features">
+        <div class="container">
+          <h2 class="section-title" data-i18n-key="features_title">主な機能</h2>
+          <div class="features-grid">
+            <div class="feature-card">
+              <div class="feature-icon"><svg><use href="#i-search" /></svg></div>
+              <h3 data-i18n-key="feature_nearby_title">まわりのお店をまとめて地図に</h3>
+              <p data-i18n-key="feature_nearby_text">カフェ・パン屋・公園・神社・景色。押した種類の場所が、地図にまとめて並びます。地図を動かした先でも探せます。</p>
+            </div>
+            <div class="feature-card">
+              <div class="feature-icon"><svg><use href="#i-route" /></svg></div>
+              <h3 data-i18n-key="feature_route_title">行きたい場所を回る道順</h3>
+              <p data-i18n-key="feature_route_text">集めた行きたい場所を、なるべく短く回れる順につなぎます。1か所への道順だけを出すこともできます。</p>
+            </div>
+            <div class="feature-card">
+              <div class="feature-icon"><svg><use href="#i-pin" /></svg></div>
+              <h3 data-i18n-key="feature_spot_title">見つけたものが地図に残る</h3>
+              <p data-i18n-key="feature_spot_text">記録した場所は、次の散歩の日も地図に出ます。その日だけにしたいものは、出さないようにもできます。</p>
+            </div>
+            <div class="feature-card">
+              <div class="feature-icon"><svg><use href="#i-lock" /></svg></div>
+              <h3 data-i18n-key="feature_lock_title">ロック画面で確かめられる</h3>
+              <p data-i18n-key="feature_lock_text">歩いた時間と距離、次の場所が、アプリを開かずに見られます。一時停止と再開もそのままできます。</p>
+            </div>
+            <div class="feature-card">
+              <div class="feature-icon"><svg><use href="#i-list" /></svg></div>
+              <h3 data-i18n-key="feature_record_title">これまでの散歩を見返す</h3>
+              <p data-i18n-key="feature_record_text">歩いた道、距離、時間、歩数の目安、寄った場所。1回ずつの散歩が、日記といっしょに並びます。</p>
+            </div>
+            <div class="feature-card">
+              <div class="feature-icon"><svg><use href="#i-cloud" /></svg></div>
+              <h3 data-i18n-key="feature_icloud_title">iCloud にバックアップ</h3>
+              <p data-i18n-key="feature_icloud_text">オンにすると、機種変更のあとも記録を戻せます。写真は預けず、iPhone の中だけに残ります。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Download Section -->
+      <section class="download" id="download">
+        <div class="container">
+          <h2 class="section-title" data-i18n-key="download_title">ダウンロード</h2>
+          <div class="download-content">
+            <div class="download-info">
+              <img src="images/chara_hello.png" alt="" class="download-chara" width="480" height="480" loading="lazy" />
+              <div>
+                <h3 data-i18n-key="download_heading">次の散歩から、はじめよう</h3>
+                <p data-i18n-key="download_subheading">登録もログインもいりません。無料で使えます。</p>
+                <!-- 公開したら href を App Store の URL に差し替える -->
+                <a href="#" class="btn btn-primary" data-i18n-key="download_button">App Store でダウンロード</a>
+              </div>
+            </div>
+            <div class="download-requirements">
+              <h3 data-i18n-key="download_requirements_title">システム要件</h3>
+              <ul>
+                <li data-i18n-key="download_requirements_ios">iOS 27.0 以降</li>
+                <li data-i18n-key="download_requirements_devices">iPhone／縦向き</li>
+                <li data-i18n-key="download_requirements_language">日本語・英語</li>
+                <li data-i18n-key="download_requirements_price">無料（広告が表示されます）</li>
+                <li data-i18n-key="download_requirements_iap">App内課金なし</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Privacy Section -->
+      <section class="privacy" id="privacy">
+        <div class="container">
+          <h2 class="section-title" data-i18n-key="privacy_title">プライバシーポリシー</h2>
+          <div class="privacy-content">
+            <h3 data-i18n-key="privacy_handling_heading">個人情報の取り扱いについて</h3>
+            <p data-i18n-key="privacy_handling_text">散歩メモ（以下「本アプリ」）は、利用者のプライバシーを尊重し、個人情報の保護に努めます。本アプリはアカウント登録を必要とせず、開発者のサーバーを持ちません。開発者が、利用者の歩いた道や日記を見ることはできません。</p>
+
+            <h4 data-i18n-key="privacy_collect_heading">アプリが扱う情報</h4>
+            <p data-i18n-key="privacy_collect_text">本アプリが記録するのは、散歩の道・日時・時間・距離、記録した場所とその種類・メモ、行きたい場所、気分と日記、利用者が選んだ写真、および各種設定です。これらは端末の中に保存され、開発者には送信されません。開発者による利用状況の解析（アナリティクス）も行いません。ただし、下記のとおり、広告の配信のために Google AdMob が情報を取得することがあります。</p>
+
+            <h4 data-i18n-key="privacy_location_heading">位置情報について</h4>
+            <p data-i18n-key="privacy_location_text">位置情報は、現在地の表示、歩いた道の記録、近くの場所や道順を探すために使います。散歩を開始してから終了または一時停止するまでは、ほかのアプリを使っている間や画面を消している間も記録を続けます。設定で「自動で開始」をオンにした場合に限り、散歩を記録していないときも、アプリを閉じている間に位置情報を取得します。最後にいた場所から離れたときに、歩いて出かけたのかを見分けるためです。このとき、許可があれば「モーションとフィットネス」の情報（歩行や乗り物などの動きと、歩いた距離）も端末の中で使います。これらの判定に使った情報が開発者に送信されることはありません。「自動で開始」がオフのときは、記録中を除いて、アプリを閉じている間の位置情報を取得することはありません。位置情報の許可は、iPhone の「設定」→「プライバシーとセキュリティ」→「位置情報サービス」からいつでも変更できます。</p>
+
+            <h4 data-i18n-key="privacy_map_heading">地図と場所の検索について</h4>
+            <p data-i18n-key="privacy_map_text">地図の表示、場所の検索、場所の名前や道順を調べる機能には、Apple のマップサービスを使っています。このとき、検索した言葉や、現在地・地図の位置などの情報が Apple に送信されます。送信された情報の取り扱いは、Apple のプライバシーポリシーに従います。</p>
+
+            <h4 data-i18n-key="privacy_photo_heading">写真について</h4>
+            <p data-i18n-key="privacy_photo_text">本アプリが読み込むのは、利用者が選んだ写真だけです。選んだ写真はアプリの中にコピーして保存し、外部へは送信しません。</p>
+
+            <h4 data-i18n-key="privacy_icloud_heading">iCloud について</h4>
+            <p data-i18n-key="privacy_icloud_text">設定で「iCloudにバックアップ」をオンにした場合に限り、散歩（歩いた道と日記）・行きたい場所・記録した場所が利用者の iCloud に保存され、同じ Apple Account の端末の間で同期されます。開発者がその内容を見ることはできません。写真は iCloud に保存しません。</p>
+
+            <h4 data-i18n-key="privacy_ads_heading">広告について</h4>
+            <p>
+              <span data-i18n-key="privacy_ads_text">本アプリは Google AdMob を使って広告を表示します。AdMob は広告の配信と効果の測定のために、広告識別子（IDFA）、IPアドレスから推定されるおおまかな地域、端末の種類、広告の表示や操作の状況などの情報を取得することがあります。本アプリが、歩いた道・記録した場所・日記を広告のために Google へ渡すことはありません。「トラッキングの許可」で許可しなかった場合、IDFA は使われません（広告そのものは表示されます）。この設定は、iPhone の「設定」→「プライバシーとセキュリティ」→「トラッキング」からいつでも変更できます。お住まいの地域によっては、広告に関する同意の確認が表示され、アプリの設定から選び直せます。</span>
+              <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener" data-i18n-key="privacy_ads_link">Google による情報の使い方</a>
+            </p>
+
+            <h4 data-i18n-key="privacy_delete_heading">データの削除</h4>
+            <p data-i18n-key="privacy_delete_text">アプリの設定の「すべてのデータを消す」で、散歩・行きたい場所・記録した場所・写真を消せます。バックアップがオンのときは、iCloud とほかの端末のデータも消えます。アプリを削除すると端末の中のデータは消えますが、iCloud に預けたデータは残ります。バックアップをオフにしただけでも、iCloud のデータは残ります。iCloud からも消したいときは、バックアップをオンにした状態で「すべてのデータを消す」を使い、そのあとでアプリを削除してください。</p>
+
+            <h4 data-i18n-key="privacy_children_heading">お子さまの利用について</h4>
+            <p data-i18n-key="privacy_children_text">本アプリは、お子さまを主な対象としたアプリではありません。アプリ内課金はありませんが、広告が表示されます。</p>
+
+            <h4 data-i18n-key="privacy_change_heading">このポリシーの変更</h4>
+            <p data-i18n-key="privacy_change_text">内容を変更したときは、このページでお知らせします。</p>
+
+            <h4 data-i18n-key="privacy_contact_heading">お問い合わせ</h4>
+            <p>
+              <span data-i18n-key="privacy_contact_text_before">プライバシーポリシーに関するご質問は、</span><a href="#contact" data-i18n-key="privacy_contact_link">お問い合わせ</a><span data-i18n-key="privacy_contact_text_after">までご連絡ください。</span>
+            </p>
+
+            <p class="privacy-update" data-i18n-key="privacy_update">最終更新：2026年12月18日</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact Section -->
+      <section class="contact" id="contact">
+        <div class="container">
+          <h2 class="section-title" data-i18n-key="contact_title">お問い合わせ</h2>
+          <div class="contact-content">
+            <p data-i18n-key="contact_intro">ご質問、不具合の報告、「こんな機能がほしい」といったご要望を、メールでお待ちしています。</p>
+            <a class="contact-mail" href="mailto:angocat215@gmail.com">angocat215@gmail.com</a>
+            <p class="contact-note" data-i18n-key="contact_note">不具合の報告には、iPhone の機種と iOS のバージョン、そのとき開いていた画面を書いていただけると助かります。</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container">
+        <p data-i18n-key="footer_copyright">© 2026 散歩メモ</p>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
